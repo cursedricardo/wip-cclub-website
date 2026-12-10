@@ -1,38 +1,80 @@
 @font-face {
-  font-family: "Segoe UI";  
-  src: url("./fonts/segoeui/segoeui.ttf") format("truetype");
+    font-family: "Segoe UI";  
+    src: url("./fonts/segoeui/segoeui.ttf") format("truetype");
 }
 
 @font-face {
-  font-family: "Comic Sans MS";  
-  src: url("./fonts/comicsans.ttf") format("truetype");
+    font-family: "Comic Sans MS";  
+    src: url("./fonts/comicsans.ttf") format("truetype");
 }
 
 header{
     font-family: "Comic Sans MS", sans-serif;
     background-color: dodgerblue;
     margin: 20px;
+    padding: 10px;
     width: auto;
-    height: 40px;
+    height: 80px;
+    border-radius: 30px;
+    filter: drop-shadow(5px 5px 3px deepskyblue);
 }
 
+.header_elements{
+    display: flex;
+    align-content: center;
+    justify-content: center;
+    border: 10px;
+    height: 100%;
+    font-size: 1.5rem;
+}
+
+.header_elements > p {
+    padding-left: 20px;
+    padding-right: 20px;
+}
 
 h1 {
-  font-family: "Comic Sans MS";
-  font-size: 4.2rem;
-  color: cornflowerblue;
+    font-family: "Comic Sans MS";
+    font-size: 4rem;
+    color: dodgerblue;
+    text-align: right;
 }
 
 h2 {
-  font-family: "Comic Sans MS";
-  font-size: 3rem;
-  color: cornflowerblue;
+    font-family: "Comic Sans MS";
+    font-size: 2.5rem;
+    color: dodgerblue;
+    text-align: center;
+}
+
+.content {
+    margin-left: 18.75%;
+    margin-right: 18.75%;
+    margin-top: 20px;
+    flex-grow: 1;
+    text-align: justify;
 }
 
 .intro {
-  margin-left: 18.75%;
-  margin-right: 18.75%;
-  flex-grow: 1;
+    display: flex;
+
+    margin: 0;
+    flex-grow: 0;
+    text-align: right;
+    align-content: stretch;
+    flex-flow: row nowrap;
+}
+
+.intro > h1 {
+    margin:10px;
+}
+.intro > img {
+    margin: 10px;
+    height: 200px;
+    border-width: 5px;
+    border-color: aquamarine;
+    border-radius: 30px;
+
 }
 
 .announcement_container {
@@ -42,14 +84,13 @@ h2 {
 }
 
 body {
-    background-color: silver;
+    background-color: white;
+    opacity: 1;
+    background-size: 6px 6px;
+    background-image: repeating-linear-gradient(0deg, gray, gray 1px, white 2px, white);
 
-    background-position: center;
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
     color: darkslategrey;
-
+    backdrop-filter: blur(2px);
     font-family: "Segoe UI";
     font-size: 1.2rem;
     margin: 0;
@@ -62,5 +103,5 @@ body {
 }
 
 main {  
-  flex: 1;
+    flex: 1;
 }  
