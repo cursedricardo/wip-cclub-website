@@ -15,13 +15,16 @@
     src: url("./fonts/comicsans.ttf") format("truetype");
 }
 
-header{
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     font-family: "Comic Sans MS", sans-serif;
     background-color: dodgerblue;
     margin-top: 1%;
     margin-left: 21%;
     margin-right: 21%;
-    padding: 10px;
+    padding: 10px 20px;
     width: auto;
     min-height: 76px;
     height: auto;
@@ -29,14 +32,33 @@ header{
     filter: drop-shadow(5px 5px 3px deepskyblue);
 }
 
-.header_elements{
+.header_elements {
     display: flex;
-    align-content: left;
-    justify-content: left;
-    border: 10px;
-    height: 100%;
+    align-items: center;
+    justify-content: flex-start;
     font-size: 1.5rem;
 }
+
+.header_elements > p {
+    margin: 0;
+    padding-left: 20px;
+    padding-right: 20px;
+    color: white;
+}
+
+.language {
+    margin: 0;
+    font-size: 1.5rem;
+    color: white;
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.language:hover {
+    color: deepskyblue;
+    cursor: pointer;
+}
+
 
 .icon {
     margin: 4px;
@@ -48,12 +70,6 @@ header{
     flex-shrink: 0;   
 }
 
-
-.header_elements > p {
-    padding-left: 20px;
-    padding-right: 20px;
-    color: white;
-}
 
 h1 {
     font-family: "Comic Sans MS";
@@ -143,6 +159,22 @@ main {
 }
 
 
+.calismagruplari {
+    display: flex;
+    margin: 0;
+    flex-grow: 0;
+    justify-content: center;
+    align-content: stretch;
+    flex-flow: row nowrap;
+    gap: 5vw;
+    margin:20px;
+}
+
+.calismagruplari img {
+width: 9vw;
+}
+
+
 
 /* zıplama animasyonu çünkü neden olmasın */
 
@@ -173,13 +205,6 @@ main {
 
 
 .calismagruplari {
-  display: grid;
-  gap: 10px;
-  width: 17vw;
-  padding: 1rem;
-  margin-top: 40vh;
-  margin-left: 4%;
-  box-sizing: border-box;
 }
 
 
