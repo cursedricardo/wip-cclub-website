@@ -131,11 +131,14 @@ h2 {
     border-radius: 30px;
 }
 
-
 .announcement_container {
     margin-left: 21%;
     margin-right: 21%;
     flex-grow: 1;
+}
+
+.amaclar {
+    text-align: left;
 }
 
 body {
