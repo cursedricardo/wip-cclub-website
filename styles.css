@@ -20,7 +20,7 @@ header {
     align-items: center;
     justify-content: space-between;
     font-family: "Comic Sans MS", sans-serif;
-    background-color: dodgerblue;
+    background-color: rgb(0, 89, 179);
     margin-top: 1%;
     margin-left: 21%;
     margin-right: 21%;
@@ -29,7 +29,9 @@ header {
     min-height: 76px;
     height: auto;
     border-radius: 30px;
-    filter: drop-shadow(5px 5px 3px deepskyblue);
+    border: 0.2em solid rgb(0,127,255);
+    box-shadow: 0em 0em 1em rgb(0,127,255), inset 0em 0em 1em rgb(0,127,255);
+    /*filter: drop-shadow(5px 5px 3px rgb(0,127,255));*/
 }
 
 .header_elements {
@@ -55,7 +57,7 @@ header {
 }
 
 .language:hover {
-    color: deepskyblue;
+    color: rgb(0,127,255);
     cursor: pointer;
 }
 
@@ -74,16 +76,16 @@ header {
 h1 {
     font-family: "Comic Sans MS";
     font-size: 4rem;
-    color: dodgerblue;
-    filter: drop-shadow(2px 2px 2px deepskyblue);
+    color: rgb(0, 89, 179);
+    filter: drop-shadow(2px 2px 2px rgba(0, 26, 51,127));
 }
 
 h2 {
     font-family: "Comic Sans MS";
     font-size: 2.5rem;
-    color: dodgerblue;
+    color: rgb(0, 89, 179);
     text-align: center;
-    filter: drop-shadow(2px 2px 1px deepskyblue);
+    filter: drop-shadow(2px 2px 2px rgba(0, 26, 51, 127));
 }
 
 .content {
@@ -92,7 +94,8 @@ h2 {
     margin-top: 20px;
     flex-grow: 1;
     text-align: justify;
-    border: 4px dodgerblue solid;
+    border: 4px rgb(0, 89, 179) solid;
+    box-shadow: 0em 0em 1em rgb(0,127,255), inset 0em 0em 1em rgb(0,127,255);
     border-radius: 10px;
 }
 
@@ -106,7 +109,7 @@ h2 {
     margin:20px;
 }
 
-.baslangictexti {
+.baslangictexti1 {
     display: flex;
     margin: 0;
     flex-grow: 0;
@@ -115,14 +118,41 @@ h2 {
     flex-flow: row nowrap;
 }
 
-.baslangictexti > p {
+.baslangictexti1 > p {
     margin-left: 30px;
     margin-right: 30px;
-    margin-bottom: 30px;
+    margin-bottom: 50px;
     text-align: left;
     font-size: larger;
 }
-.baslangictexti > img {
+.baslangictexti1 > img {
+    margin-left: 30px;
+    margin-top: 13px;
+    height: 240px;
+    width: auto;
+    border-width: 5px;
+    border-color: aquamarine;
+    border-radius: 30px;
+}
+
+
+.baslangictexti2 {
+    display: flex;
+    margin: 0;
+    flex-grow: 0;
+    text-align: center;
+    align-content: stretch;
+    flex-flow: row nowrap;
+}
+
+.baslangictexti2 > p {
+    margin-left: 30px;
+    margin-right: 30px;
+    margin-bottom: 50px;
+    text-align: left;
+    font-size: larger;
+}
+.baslangictexti2 > img {
     margin-left: 30px;
     height: 240px;
     width: auto;
@@ -143,19 +173,28 @@ h2 {
 
 body {
     background-color: white;
-    opacity: 1;
-    background-size: 6px 6px;
-    background-image: repeating-linear-gradient(0deg, gray, gray 1px, white 2px, white);
     color: darkslategrey;
-    backdrop-filter: blur(2px);
     font-family: "Ubuntu";
     font-size: 1.2rem;
     margin: 0;
-    height: 100vh;
+    min-height: 100vh;
     display: flex;  
     flex-direction: column;
     justify-content: space-between;
+    position: relative;
 }
+
+body::before {
+    content: "";
+    position: absolute;
+    inset: -10px;
+    z-index: -3;
+    background-color: white;
+    background-size: 6px 6px;
+    background-image: repeating-linear-gradient(0deg, gray, gray 1px, white 2px, white);
+    filter: blur(2px);
+}
+
 
 main {  
     flex: 1;
@@ -191,7 +230,52 @@ width: 9vw;
 
 .cursor {
     animation: terminal-blink 1.5s steps(1) infinite;
-    color: dodgerblue;
+    color: rgb(0, 89, 179);
+}
+
+
+.duyuru_grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  margin-left: 30px;
+  margin-right: 30px;
+}
+
+.duyuru_blok {
+    display: flex;
+    align-items: stretch;
+    border: 4px solid rgb(0, 89, 179);
+    border-radius: 6px;
+    box-shadow: 0 0 0.6em rgba(0, 127, 255, 0.35);
+    margin: 20px;
+    height: 250px;
+    overflow-y: auto;
+}
+
+.duyuru_afis {
+    z-index: 0;
+    flex: 0 0 auto;
+    height: 250px;
+    height: 100%;
+    aspect-ratio: 210 / 297;    
+    border-radius: 6px;
+    border: 1px solid rgba(0, 89, 179, 0.35);
+}
+
+.duyuru_text {
+    margin-left: 12px;
+}
+
+.duyuru_text > p {
+    flex: 1 1 auto;
+    min-width: 0;
+    text-align: left;
+}
+
+.duyuru_text > h3 {
+    flex: 1 1 auto;
+    min-width: 0;
+    text-align: left;
 }
 
 @keyframes scale-animation-thingy {
@@ -204,10 +288,6 @@ width: 9vw;
 @keyframes terminal-blink {
   0%, 49% {opacity: 1;}
   50%, 99% {opacity: 0;}
-}
-
-
-.calismagruplari {
 }
 
 
